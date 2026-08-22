@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { exitFocusSession, finishFocusSession, hasSupabase, loadFocusState, startFocusSession, supabase, type FocusState } from './lib/supabase'
-import { plan, subjects, tasks, type Subject } from './data'
+import { subjects, tasks, type Subject } from './data'
+import { Planner } from './Planner'
 
-type View = 'landing' | 'demo' | 'auth' | 'onboarding' | 'app' | 'subjects' | 'planner' | 'focus' | 'progress' | 'ai' | 'settings'
+export type View = 'landing' | 'demo' | 'auth' | 'onboarding' | 'app' | 'subjects' | 'planner' | 'focus' | 'progress' | 'ai' | 'settings'
 
 const Arrow = () => <span aria-hidden="true">↗</span>
 const Logo = () => <div className="logo"><span className="logo-mark">✦</span> STUDYFLOW</div>
@@ -106,7 +107,7 @@ function Dashboard({ onNavigate, done }: { onNavigate: (view: View) => void; don
 
 function Subjects() { return <div className="page-content"><div className="page-heading"><div><p className="eyebrow">YOUR CURRICULUM</p><h1>Make progress<br /><i>visible.</i></h1></div><Button variant="light">+ Add subject</Button></div><div className="subject-list">{subjects.map((s,i)=><article className={`subject-card ${s.accent}`} key={s.name}><div className="subject-number">0{i+1}</div><div className="subject-info"><p className="eyebrow">{s.subtitle}</p><h2>{s.name}</h2><span>{s.topics} topics remaining</span></div><div className="subject-progress"><b>{s.progress}<span>%</span></b><div className="progress-line"><span style={{width:`${s.progress}%`}} /></div><small>OVERALL</small></div><span className="subject-arrow">↗</span></article>)}</div></div> }
 
-function Planner({ onNavigate }: { onNavigate: (view: View) => void }) { return <div className="page-content"><div className="page-heading"><div><p className="eyebrow">A LITTLE STRUCTURE</p><h1>Your next<br /><i>8 days.</i></h1></div><Button onClick={()=>onNavigate('focus')}>Start next session <Arrow /></Button></div><div className="timeline">{plan.map((item,i)=><div className={`timeline-item ${i===0?'current':''}`} key={item.day}><div className="timeline-marker">{i+1}</div><div className="timeline-date"><span>{item.day}</span><small>{i===0?'TODAY':i===1?'FRI 23':'NEXT UP'}</small></div><div className="timeline-detail"><p>{item.subject}</p><h3>{item.title}</h3></div><span className="timeline-duration">{item.duration} min</span><button className="circle-arrow">↗</button></div>)}</div></div> }
+/* Planner component now lives in src/Planner.tsx — imported at the top of this file. */
 
 function Focus({ onNavigate, started, setStarted, done, durationSeconds, onStart, onFinish, onExit }: { onNavigate: (view: View) => void; started: boolean; setStarted: (x:boolean)=>void; done: boolean; durationSeconds: number; onStart: () => void; onFinish: (durationSeconds: number) => void; onExit: (durationSeconds: number) => void }) {
   const sessionLength = 45 * 60
