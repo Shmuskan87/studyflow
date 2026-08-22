@@ -162,7 +162,7 @@ footer>span{font-family:var(--sans);font-size:10px;letter-spacing:.02em}
 .bar-column:hover .bar-tooltip,.bar-column:focus-within .bar-tooltip{opacity:1;transform:translate(-50%,0)}
 @media(max-width:900px){.progress-hero-photo{width:124px;height:94px}.stats-row .overall-stat{font-size:55px}}
 @media(max-width:520px){.progress-heading{display:grid;grid-template-columns:1fr auto;align-items:end}.progress-hero-photo{grid-column:2;grid-row:1;width:96px;height:76px}.progress-heading>.date-pill{grid-column:1 / -1;justify-content:flex-start;margin-top:10px}.date-pill b{text-align:left}.stats-row .overall-stat{font-size:48px}.bar-tooltip{width:116px!important}.bar-tooltip small{font-size:9px}}
-@media(prefers-reduced-motion:reduce){.progress-hero-photo,.clock-icon{animation:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.clock-icon{animation:none;transition:none}}
 
 /* Auth direction: a warm, rounded workspace with the study moment in view. */
 .auth-page-redesign{min-height:100vh;padding:clamp(18px,5vw,74px);gap:0;grid-template-columns:minmax(330px,.9fr) minmax(420px,1.1fr);background:linear-gradient(135deg,#c9d1d8 0%,#e6b3a0 48%,#bdcbd0 100%)}
